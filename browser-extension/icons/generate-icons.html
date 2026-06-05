@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>生成图标</title></head>
+<body>
+  <h1>图标生成说明</h1>
+  <p>请在浏览器中打开此文件，然后使用以下canvas生成PNG图标：</p>
+  <canvas id="c16" width="16" height="16"></canvas>
+  <canvas id="c48" width="48" height="48"></canvas>
+  <canvas id="c128" width="128" height="128"></canvas>
+  <script>
+    [16,48,128].forEach(size => {
+      const canvas = document.getElementById('c'+size);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#3B82F6';
+      ctx.beginPath();
+      ctx.roundRect(2, 2, size-4, size-4, size/6);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = `${size*0.5}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('📚', size/2, size/2);
+    });
+    console.log('右键点击每个canvas保存为PNG');
+  </script>
+</body></html>

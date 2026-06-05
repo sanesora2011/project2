@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>知识库剪藏</title>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📚 剪藏到知识库</h1>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="mode-selector">
+      <button id="btn-fullpage" class="mode-btn active">📄 整页截图</button>
+      <button id="btn-visible" class="mode-btn">👁️ 可见区域</button>
+      <button id="btn-selection" class="mode-btn">✂️ 选中内容</button>
+    </div>
+
+    <div class="api-config">
+      <label for="api-url">知识库地址</label>
+      <input type="text" id="api-url" placeholder="http://localhost:8000" />
+    </div>
+
+    <button id="btn-clip" class="clip-btn">🚀 立即剪藏</button>
+
+    <div id="result" class="result"></div>
+
+    <div class="footer">
+      <a href="#" id="btn-open-kb">打开知识库</a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
