@@ -12,7 +12,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,  # 开发阶段设为 False，生产环境使用具体域名
     allow_methods=["*"],
     allow_headers=["*"],
 )
