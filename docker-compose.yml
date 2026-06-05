@@ -5,8 +5,6 @@ services:
       POSTGRES_USER: kb_user
       POSTGRES_PASSWORD: kb_pass
       POSTGRES_DB: knowledge_base
-    ports:
-      - "5432:5432"
     volumes:
       - ./data/db:/var/lib/postgresql/data
     restart: unless-stopped
@@ -18,8 +16,6 @@ services:
 
   redis:
     image: redis:7-alpine
-    ports:
-      - "6379:6379"
     volumes:
       - ./data/redis:/data
     restart: unless-stopped
@@ -29,16 +25,31 @@ services:
       timeout: 5s
       retries: 5
 
+  ocr:
+    build: ./ocr-service
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8866/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
   api:
     build: ./backend
     ports:
       - "8000:8000"
     env_file:
       - .env
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://kb_user:kb_pass@db:5432/knowledge_base
+      - REDIS_URL=redis://redis:6379/0
+      - OCR_SERVICE_URL=http://ocr:8866/ocr
     depends_on:
       db:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      ocr:
         condition: service_healthy
     volumes:
       - ./data/uploads:/data/uploads
@@ -51,3 +62,19 @@ services:
     depends_on:
       - api
     restart: unless-stopped
+
+  # 可选：nginx 反向代理（生产环境用）
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./data/certbot:/etc/letsencrypt
+    depends_on:
+      - api
+      - web
+    restart: unless-stopped
+    profiles:
+      - production
