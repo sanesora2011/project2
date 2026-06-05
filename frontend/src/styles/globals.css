@@ -47,3 +47,28 @@ body {
     flex-direction: column;
   }
 }
+
+/* 移动端底部安全区域 */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .layout-mobile {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* 触控优化 */
+@media (max-width: 767px) {
+  button, .mode-btn, label {
+    min-height: 44px; /* iOS 触控最小尺寸 */
+  }
+
+  input, select, textarea {
+    font-size: 16px; /* 防止 iOS 缩放 */
+  }
+}
+
+/* 上传区域移动端适配 */
+@media (max-width: 767px) {
+  .upload-zone-mobile {
+    padding: 24px 12px !important;
+  }
+}
