@@ -1,0 +1,24 @@
+"""FastAPI 应用入口，注册路由和中间件。"""
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(
+    title="知识库 API",
+    description="跨平台知识管理系统后端",
+    version="0.1.0",
+)
+
+# CORS 配置（开发阶段允许所有来源）
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/health")
+async def health_check():
+    """健康检查端点。"""
+    return {"status": "ok", "version": "0.1.0"}
