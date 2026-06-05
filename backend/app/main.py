@@ -18,8 +18,18 @@ app.add_middleware(
 )
 
 from app.api.upload import router as upload_router
+from app.api.items import router as items_router
+from app.api.categories import router as categories_router
+from app.api.tags import router as tags_router
+from app.api.search import router as search_router
+from app.ws.progress import router as ws_router
 
 app.include_router(upload_router)
+app.include_router(items_router)
+app.include_router(categories_router)
+app.include_router(tags_router)
+app.include_router(search_router)
+app.include_router(ws_router)
 
 
 @app.get("/health")
