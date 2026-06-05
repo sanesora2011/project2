@@ -82,6 +82,24 @@ async def _process_item(item_id: UUID) -> None:
             item.ocr_raw = ocr_json
             item.category_id = category.id
             item.tags = tag_objects
+
+            # 8. 生成向量嵌入并存入 Qdrant（用于语义搜索）
+            if ocr_text.strip():
+                try:
+                    from app.services.embedding import embedding_service
+                    from app.services.qdrant_service import qdrant_service
+
+                    # 组合文本：标题 + 摘要 + OCR文本（语义搜索用）
+                    search_text = f"{item.title} {item.summary} {ocr_text[:2000]}"
+                    vector = await embedding_service.embed(search_text)
+                    await qdrant_service.upsert(item.id, vector, {
+                        "title": item.title,
+                        "category": category_name,
+                    })
+                except Exception as embed_err:
+                    # 嵌入失败不阻塞主流程，仅记录日志
+                    print(f"[WARNING] 向量嵌入失败 (item={item_id}): {embed_err}")
+
             item.status = "ready"
 
             await db.commit()

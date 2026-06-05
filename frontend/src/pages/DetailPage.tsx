@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { fetchItem, deleteItem } from '../api/items';
 import type { KnowledgeItem } from '../types';
+import apiClient from '../api/client';
 
 export function DetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -106,6 +107,9 @@ export function DetailPage() {
           </p>
         )}
 
+        {/* 相关推荐 */}
+        <RelatedItems itemId={item.id} />
+
         <div style={{ marginTop: '20px', display: 'flex', gap: '8px' }}>
           <button
             onClick={handleDelete}
@@ -117,6 +121,47 @@ export function DetailPage() {
             删除
           </button>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** 相关推荐组件 */
+function RelatedItems({ itemId }: { itemId: string }) {
+  const [related, setRelated] = useState<KnowledgeItem[]>([]);
+
+  useEffect(() => {
+    apiClient.get(`/semantic-search/related/${itemId}`, { params: { limit: 5 } })
+      .then((res) => setRelated(res.data))
+      .catch(() => {});
+  }, [itemId]);
+
+  if (related.length === 0) return null;
+
+  return (
+    <div style={{ marginTop: '20px' }}>
+      <h3 style={{ marginBottom: '12px', fontSize: '16px' }}>📋 相关推荐</h3>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        {related.map((item) => (
+          <div
+            key={item.id}
+            onClick={() => window.location.href = `/item/${item.id}`}
+            style={{
+              padding: '10px 14px',
+              background: 'var(--color-bg)',
+              borderRadius: '6px',
+              cursor: 'pointer',
+              border: '1px solid var(--color-border)',
+            }}
+          >
+            <div style={{ fontWeight: 500, fontSize: '14px', marginBottom: '4px' }}>
+              {item.title || '未命名'}
+            </div>
+            <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)' }}>
+              {item.summary?.substring(0, 80) || ''}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

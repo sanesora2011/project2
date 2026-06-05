@@ -127,5 +127,13 @@ async def delete_item(item_id: UUID, db: AsyncSession = Depends(get_db)):
     except OSError:
         pass
 
+    # 清理 Qdrant 向量
+    try:
+        from app.services.qdrant_service import qdrant_service
+        import asyncio
+        asyncio.create_task(qdrant_service.delete(item.id))
+    except Exception:
+        pass
+
     await db.delete(item)
     await db.commit()
