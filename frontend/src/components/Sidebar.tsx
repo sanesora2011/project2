@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { fetchCategories } from '../api/categories';
 import { fetchTags } from '../api/tags';
 import type { Category, Tag } from '../types';
+import { ThemeToggle } from './ThemeToggle';
 
 export function Sidebar() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -80,6 +81,32 @@ export function Sidebar() {
             {tag.name}
           </span>
         ))}
+      </div>
+
+      {/* 主题切换 + 导出 */}
+      <div style={{
+        marginTop: '20px',
+        paddingTop: '12px',
+        borderTop: '1px solid var(--color-border)',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '8px',
+      }}>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <ThemeToggle />
+        </div>
+        <button
+          onClick={() => window.open('/api/export/markdown', '_blank')}
+          style={{
+            width: '100%', padding: '6px',
+            background: 'transparent',
+            border: '1px solid var(--color-border)',
+            borderRadius: '6px', cursor: 'pointer',
+            fontSize: '12px', color: 'var(--color-text-secondary)',
+          }}
+        >
+          📥 导出知识库
+        </button>
       </div>
     </aside>
   );

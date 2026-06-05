@@ -23,6 +23,7 @@ from app.api.categories import router as categories_router
 from app.api.tags import router as tags_router
 from app.api.search import router as search_router
 from app.api.semantic_search import router as semantic_search_router
+from app.api.export import router as export_router
 from app.ws.progress import router as ws_router
 
 app.include_router(upload_router)
@@ -31,6 +32,7 @@ app.include_router(categories_router)
 app.include_router(tags_router)
 app.include_router(search_router)
 app.include_router(semantic_search_router)
+app.include_router(export_router)
 app.include_router(ws_router)
 
 

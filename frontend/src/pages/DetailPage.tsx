@@ -50,6 +50,7 @@ export function DetailPage() {
         <img
           src={`/uploads/${item.file_path}`}
           alt={item.title || ''}
+          loading="lazy"
           style={{ maxWidth: '100%', maxHeight: '500px', objectFit: 'contain' }}
         />
       </div>

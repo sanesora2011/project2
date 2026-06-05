@@ -33,6 +33,12 @@ export async function deleteItem(id: string): Promise<void> {
   await apiClient.delete(`/items/${id}`);
 }
 
+/** 导出知识库 */
+export function getExportUrl(categoryId?: string): string {
+  const params = categoryId ? `?category_id=${categoryId}` : '';
+  return `/api/export/markdown${params}`;
+}
+
 /** 搜索 */
 export async function searchItems(
   q: string,

@@ -58,6 +58,7 @@ export function KnowledgeCard({ item, compact }: Props) {
           <img
             src={`/uploads/${item.thumbnail_path}`}
             alt=""
+            loading="lazy"
             style={{
               width: compact ? '60px' : '80px',
               height: compact ? '45px' : '60px',
